@@ -211,7 +211,7 @@ export function AddExpense({ isOpen, onClose, onAdded }: AddExpenseProps) {
               type="button"
               disabled={!canProceed}
               onClick={() => setStep('details')}
-              className="w-full h-16 rounded-[var(--radius-md)] font-bold text-base transition-[background-color,transform] duration-150 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed bg-accent text-white shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-accent-2 active:scale-[0.98]"
+              className="w-full h-[72px] rounded-[var(--radius-md)] font-bold text-lg transition-[background-color,transform] duration-150 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed bg-accent text-white shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-accent-2 active:scale-[0.98]"
             >
               Continue →
             </button>
@@ -219,7 +219,7 @@ export function AddExpense({ isOpen, onClose, onAdded }: AddExpenseProps) {
         )}
 
         {step === 'details' && (
-          <div className="flex flex-col px-6 pb-8 pt-2 gap-5 max-h-[85dvh] overflow-y-auto">
+          <div className="flex flex-col px-6 pb-12 pt-2 gap-5 max-h-[85dvh] overflow-y-auto">
             {/* Back + amount summary */}
             <div className="flex items-center justify-between">
               <button
@@ -437,7 +437,7 @@ export function AddExpense({ isOpen, onClose, onAdded }: AddExpenseProps) {
               type="button"
               disabled={!canSubmit || loading}
               onClick={handleSubmit}
-              className="w-full h-16 rounded-[var(--radius-md)] font-bold text-base transition-[background-color,transform] duration-150 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed bg-accent text-white shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-accent-2 active:scale-[0.98] flex items-center justify-center gap-2"
+              className="w-full h-[72px] rounded-[var(--radius-md)] font-bold text-lg transition-[background-color,transform] duration-150 cursor-pointer disabled:opacity-30 disabled:cursor-not-allowed bg-accent text-white shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-accent-2 active:scale-[0.98] flex items-center justify-center gap-2"
             >
               {loading ? (
                 <>

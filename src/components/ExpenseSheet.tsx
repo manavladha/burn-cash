@@ -202,13 +202,13 @@ export function ExpenseSheet({ isOpen, onClose, onSaved, onDeleted, expense }: E
                 className={inputClass}
               />
             </div>
-            <div className="flex flex-col gap-1.5">
+            <div className="flex flex-col gap-1.5 overflow-hidden min-w-0">
               <label className="text-text-3 text-xs uppercase tracking-widest">Date</label>
               <input
                 type="date"
                 value={date}
                 onChange={e => setDate(e.target.value)}
-                className={`${inputClass} [color-scheme:dark]`}
+                className={`${inputClass} [color-scheme:dark] appearance-none min-w-0`}
               />
             </div>
           </div>
@@ -247,7 +247,7 @@ export function ExpenseSheet({ isOpen, onClose, onSaved, onDeleted, expense }: E
               type="button"
               disabled={loading}
               onClick={handleSave}
-              className="w-full h-14 rounded-[var(--radius-md)] bg-accent text-white font-bold text-base shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-accent-2 active:scale-[0.98] transition-[background-color,transform] cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
+              className="w-full h-[72px] rounded-[var(--radius-md)] bg-accent text-white font-bold text-lg shadow-[0_0_20px_rgba(124,58,237,0.3)] hover:bg-accent-2 active:scale-[0.98] transition-[background-color,transform] cursor-pointer disabled:opacity-40 flex items-center justify-center gap-2"
             >
               {loading ? (
                 <><span className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" /> Saving…</>
