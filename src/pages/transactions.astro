@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { TransactionsPage } from '../components/TransactionsPage';
+import { getExpenses } from '../lib/db';
+import { currentMonthISO } from '../lib/format';
+
+const user  = Astro.locals.user!;
+const db    = Astro.locals.runtime.env.DB;
+const month = currentMonthISO();
+
+const expenses = await getExpenses(db, user.id, month);
+---
+
+<Base title="Transactions">
+  <TransactionsPage client:load expenses={expenses} month={month} />
+</Base>

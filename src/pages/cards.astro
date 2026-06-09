@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { CardsPage } from '../components/CardsPage';
+import type { CardWithCycle } from '../components/CardsPage';
+import { getCards, getCardCycleSpend } from '../lib/db';
+import { getBillingCycle, projectBill } from '../lib/billing';
+
+const user = Astro.locals.user!;
+const db   = Astro.locals.runtime.env.DB;
+
+const cards = await getCards(db, user.id);
+
+// Assemble cycle data for each card in parallel
+const today = new Date();
+
+const cardsWithCycle: CardWithCycle[] = await Promise.all(
+  cards.map(async card => {
+    const cycle = getBillingCycle(card.billing_day, today);
+    const spent = await getCardCycleSpend(db, user.id, card.id, cycle.start, cycle.end);
+    const projected = projectBill(spent, cycle.daysElapsed, cycle.totalDays);
+
+    return {
+      ...card,
+      cycle_start:     cycle.start,
+      cycle_end:       cycle.end,
+      days_elapsed:    cycle.daysElapsed,
+      total_days:      cycle.totalDays,
+      spent_paise:     spent,
+      projected_paise: projected,
+    };
+  })
+);
+---
+
+<Base title="Cards">
+  <CardsPage client:load cards={cardsWithCycle} />
+</Base>

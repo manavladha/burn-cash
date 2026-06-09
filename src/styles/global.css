@@ -1,0 +1,163 @@
+@import "tailwindcss";
+
+/* ── Design Tokens ── */
+@theme {
+  /* Backgrounds */
+  --color-bg:        #07070F;
+  --color-surface:   #0E0E1C;
+  --color-surface-2: #161628;
+  --color-surface-3: #1E1E36;
+
+  /* Borders */
+  --color-border:    #252542;
+  --color-border-2:  #30305A;
+
+  /* Brand */
+  --color-accent:    #7C3AED;
+  --color-accent-2:  #9D5FF8;
+
+  /* Expense buckets */
+  --color-need:  #EF4444;
+  --color-want:  #F59E0B;
+  --color-hotm:  #A855F7;
+
+  /* Utility */
+  --color-success: #34D399;
+  --color-danger:  #F87171;
+  --color-muted:   #64748B;
+
+  /* Text */
+  --color-text:   #F1F5F9;
+  --color-text-2: #94A3B8;
+  --color-text-3: #4B5563;
+
+  /* Font */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+
+  /* Radius */
+  --radius-sm:  6px;
+  --radius-md:  12px;
+  --radius-lg:  18px;
+  --radius-xl:  24px;
+  --radius-2xl: 32px;
+}
+
+/* ── Base ── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* prevent layout shift from scrollbar */
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-2);
+  border-radius: 99px;
+}
+
+/* ── Glassmorphism utility (backdrop-filter removed — too slow on iOS) ── */
+.glass {
+  background: rgba(14, 14, 28, 0.95);
+  border: 1px solid var(--color-border);
+}
+
+.glass-2 {
+  background: rgba(22, 22, 40, 0.97);
+  border: 1px solid var(--color-border);
+}
+
+/* ── Glow utilities ── */
+.glow-accent {
+  box-shadow: 0 0 24px rgba(124, 58, 237, 0.25);
+}
+.glow-need {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
+}
+.glow-want {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.2);
+}
+.glow-hotm {
+  box-shadow: 0 0 20px rgba(168, 85, 247, 0.25);
+}
+
+/* ── Gradient text ── */
+.gradient-text {
+  background: linear-gradient(135deg, #7C3AED 0%, #C084FC 50%, #7C3AED 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.burn-text {
+  background: linear-gradient(135deg, #EF4444 0%, #F97316 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Input reset ── */
+input:focus {
+  outline: none;
+}
+
+/* ── Button press effect ── */
+.btn-press {
+  transition: transform 80ms ease, box-shadow 80ms ease;
+}
+.btn-press:active {
+  transform: scale(0.96);
+}
+
+/* ── Animations ── */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  20%       { transform: translateX(-8px); }
+  40%       { transform: translateX(8px); }
+  60%       { transform: translateX(-6px); }
+  80%       { transform: translateX(6px); }
+}
+@keyframes pulse-dot {
+  0%, 100% { transform: scale(1); }
+  50%       { transform: scale(1.15); }
+}
+
+.animate-fade-in  { animation: fade-in  250ms ease forwards; }
+.animate-scale-in { animation: scale-in 200ms ease forwards; }
+.animate-shake    { animation: shake    400ms ease; }
+.animate-pulse-dot{ animation: pulse-dot 300ms ease; }

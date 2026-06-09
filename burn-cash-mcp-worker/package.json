@@ -1,0 +1,16 @@
+{
+  "name": "burn-cash-mcp-worker",
+  "version": "1.0.0",
+  "description": "Burn Cash MCP server as a Cloudflare Worker — use Claude from any device",
+  "private": true,
+  "scripts": {
+    "dev":    "wrangler dev",
+    "deploy": "wrangler deploy",
+    "secret": "wrangler secret put MCP_AUTH_SECRET"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250525.0",
+    "typescript": "^5.0.0",
+    "wrangler": "^3.0.0"
+  }
+}

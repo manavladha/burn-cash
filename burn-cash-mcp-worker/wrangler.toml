@@ -1,0 +1,8 @@
+name            = "burn-cash-mcp"
+main            = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+[[d1_databases]]
+binding     = "DB"
+database_name = "burn-cash-db"
+database_id = "8b901fbe-b9f5-4961-a193-a18fc6c252e2"

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { SettingsPage } from '../components/SettingsPage';
+import { getSettingsCounts } from '../lib/db';
+
+const user   = Astro.locals.user!;
+const db     = Astro.locals.runtime.env.DB;
+const counts = await getSettingsCounts(db, user.id);
+
+// Budget count (active budgets this month)
+const now   = new Date();
+const month = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+const budgetRow = await db
+  .prepare('SELECT COUNT(*) AS n FROM budgets WHERE user_id = ? AND month = ?')
+  .bind(user.id, month)
+  .first<{ n: number }>();
+const budgetCount = budgetRow?.n ?? 0;
+---
+
+<Base title="Settings">
+  <SettingsPage
+    client:load
+    displayName={user.displayName}
+    username={user.username}
+    counts={counts}
+    budgetCount={budgetCount}
+  />
+</Base>

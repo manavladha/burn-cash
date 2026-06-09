@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import { RecurringPage } from '../components/RecurringPage';
+import { getRecurring } from '../lib/db';
+import { todayISO } from '../lib/format';
+
+const user  = Astro.locals.user!;
+const db    = Astro.locals.runtime.env.DB;
+const today = todayISO();
+
+const recurring = await getRecurring(db, user.id);
+---
+
+<Base title="Recurring">
+  <RecurringPage client:load recurring={recurring} today={today} />
+</Base>

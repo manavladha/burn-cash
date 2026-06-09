@@ -1,0 +1,13 @@
+name = "burn-cash"
+compatibility_date = "2024-12-01"
+compatibility_flags = ["nodejs_compat"]
+pages_build_output_dir = "./dist"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "burn-cash-db"
+database_id = "8b901fbe-b9f5-4961-a193-a18fc6c252e2"
+
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "8c57642f00224db1917cdf8423a89a34"

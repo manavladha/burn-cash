@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import { Dashboard } from '../components/Dashboard';
+import {
+  getMonthTotal, getBucketTotals, getRecentExpenses,
+  getBudgetsWithSpend, getActiveEmiSummary,
+  getDueRecurring, getUnsettledSplitSummary,
+} from '../lib/db';
+import { currentMonthISO, todayISO } from '../lib/format';
+
+const user  = Astro.locals.user!;
+const db    = Astro.locals.runtime.env.DB;
+const month = currentMonthISO();
+const today = todayISO();
+
+const [monthTotal, buckets, recent, allBudgets, emiSummary, dueRecurring, splitSummary] =
+  await Promise.all([
+    getMonthTotal(db, user.id, month),
+    getBucketTotals(db, user.id, month),
+    getRecentExpenses(db, user.id, 15),
+    getBudgetsWithSpend(db, user.id, month),
+    getActiveEmiSummary(db, user.id),
+    getDueRecurring(db, user.id, today),
+    getUnsettledSplitSummary(db, user.id),
+  ]);
+
+const budgetAlerts = allBudgets.filter(b =>
+  b.budget_paise > 0 && b.spent_paise / b.budget_paise >= 0.8
+);
+---
+
+<Base title="Dashboard">
+  <Dashboard
+    client:load
+    displayName={user.displayName}
+    monthTotal={monthTotal}
+    buckets={buckets}
+    recent={recent}
+    budgetAlerts={budgetAlerts}
+    emiSummary={emiSummary}
+    dueRecurring={dueRecurring}
+    splitSummary={splitSummary}
+    month={month}
+  />
+</Base>

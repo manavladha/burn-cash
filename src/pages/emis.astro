@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { EmisPage } from '../components/EmisPage';
+import { getEmis, getCards } from '../lib/db';
+
+const user = Astro.locals.user!;
+const db   = Astro.locals.runtime.env.DB;
+
+const [emis, cards] = await Promise.all([
+  getEmis(db, user.id),
+  getCards(db, user.id),
+]);
+---
+
+<Base title="EMIs">
+  <EmisPage client:load emis={emis} cards={cards} />
+</Base>

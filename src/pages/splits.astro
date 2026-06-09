@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SplitsPage } from '../components/SplitsPage';
+import { getSplits } from '../lib/db';
+
+const user   = Astro.locals.user!;
+const splits = await getSplits(Astro.locals.runtime.env.DB, user.id);
+---
+
+<Base title="Splits">
+  <SplitsPage client:load splits={splits} />
+</Base>

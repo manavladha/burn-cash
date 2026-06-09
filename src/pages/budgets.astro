@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import { BudgetsPage } from '../components/BudgetsPage';
+import { getBudgetsWithSpend, getUnbudgetedSpend } from '../lib/db';
+import { currentMonthISO } from '../lib/format';
+
+const user  = Astro.locals.user!;
+const db    = Astro.locals.runtime.env.DB;
+const month = currentMonthISO();
+
+const [budgets, unbudgeted] = await Promise.all([
+  getBudgetsWithSpend(db, user.id, month),
+  getUnbudgetedSpend(db, user.id, month),
+]);
+---
+
+<Base title="Budgets">
+  <BudgetsPage
+    client:load
+    budgets={budgets}
+    unbudgeted={unbudgeted}
+    month={month}
+  />
+</Base>

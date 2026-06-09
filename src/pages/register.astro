@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import { RegisterForm } from '../components/RegisterForm';
+---
+
+<Base title="Register">
+  <main class="min-h-dvh flex flex-col items-center justify-center px-6 py-12">
+    <!-- Background glow (radial gradient — no CSS filter) -->
+    <div class="pointer-events-none fixed inset-0 overflow-hidden" aria-hidden>
+      <div class="absolute top-[-10%] left-1/2 -translate-x-1/2 w-[500px] h-[500px] rounded-full" style="background: radial-gradient(circle, rgba(124,58,237,0.12) 0%, transparent 70%)" />
+    </div>
+
+    <div class="relative z-10 w-full max-w-sm flex flex-col gap-10">
+      <!-- Brand -->
+      <div class="text-center space-y-1">
+        <h1 class="text-4xl font-black tracking-tight burn-text">
+          burn cash
+        </h1>
+        <p class="text-text-3 text-sm">
+          track every rupee you torch
+        </p>
+      </div>
+
+      <!-- Form card -->
+      <div class="bg-surface border border-border rounded-[var(--radius-xl)] p-7 shadow-[0_0_60px_rgba(0,0,0,0.5)]">
+        <h2 class="text-text font-bold text-lg mb-6">Create account</h2>
+        <RegisterForm client:load />
+      </div>
+
+      <p class="text-center text-text-3 text-sm">
+        Already have an account?{' '}
+        <a href="/login" class="text-accent-2 hover:text-accent transition-colors">
+          Log in
+        </a>
+      </p>
+    </div>
+  </main>
+</Base>

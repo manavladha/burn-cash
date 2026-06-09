@@ -1,0 +1,26 @@
+{
+  "name": "burn-cash",
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "wrangler pages dev",
+    "astro": "astro",
+    "db:apply": "wrangler d1 execute burn-cash-db --local --file=./migrations/0001_init.sql"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^12.3.0",
+    "@astrojs/react": "^4.2.0",
+    "astro": "^5.8.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250508.0",
+    "@tailwindcss/vite": "4.1.8",
+    "tailwindcss": "4.1.8",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.14.4"
+  }
+}
